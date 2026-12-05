@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h2>jobs</h2>
+<table><tr><th>id</th><th>status</th><th>name</th><th>attempts</th><th></th></tr>
+{% for j in jobs %}<tr><td class="mut">{{ j.id|string|truncate(8,true,'') }}</td>
+<td class="pill">{{ j.status }}</td><td>{{ j.name }}</td><td>{{ j.attempts }}</td>
+<td><form method="post" action="/jobs/{{j.id}}/retry"><button>retry</button></form></td></tr>
+{% endfor %}</table>{% endblock %}

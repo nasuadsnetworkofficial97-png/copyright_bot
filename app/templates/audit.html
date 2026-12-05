@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h2>audit</h2>
+<table><tr><th>at</th><th>action</th><th>entity</th><th>ip</th></tr>
+{% for r in rows %}<tr><td class="mut">{{ r.at }}</td><td>{{ r.action }}</td>
+<td class="mut">{{ r.entity }} {{ r.entity_id or '' }}</td><td class="mut">{{ r.ip }}</td></tr>
+{% endfor %}</table>{% endblock %}

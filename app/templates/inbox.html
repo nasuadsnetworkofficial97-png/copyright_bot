@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h2>{{ mb.address }}</h2>
+<p class="mut">{{ mb.status }} · {{ mb.created_at }} · {{ mb.expires_at }}</p>
+{% for m in msgs %}<div class="card"><div class="mut">{{ m.received_at }} · {{ m.from_addr }}
+ · <span class="pill">{{ m.category }}</span>{% if m.report_no %} · <b>{{ m.report_no }}</b>{% endif %}</div>
+<h4>{{ m.subject }}</h4>
+{% if m.links %}<p class="mut">{% for l in m.links %}<a href="{{ l }}">{{ l[:70] }}</a> {% endfor %}</p>{% endif %}
+<pre>{{ m.text_body }}</pre>
+{% if m.html_body %}<details><summary class="mut">html</summary>
+<iframe srcdoc="{{ m.html_body|e }}"></iframe></details>{% endif %}
+<a href="/mailboxes/{{ mb.id }}/raw/{{ m.id }}">download .eml</a></div>{% endfor %}{% endblock %}

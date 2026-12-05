@@ -16,6 +16,11 @@ class Settings(BaseSettings):
     capsolver_key: str = ""
     mail_provider: str = "catchall"
     mail_domain: str = "example.com"
+    mail_host: str = ""
+    mail_port: int = 993
+    mail_ssl: bool = True
+    mail_user: str = ""
+    mail_password: str = ""
     proxy_template: str = ""
     form_url: str = "https://help.meta.com/requests/1523801815366035/"
     max_urls: int = 25

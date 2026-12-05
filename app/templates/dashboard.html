@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h2>dashboard</h2>
+<div class="card"><div class="grid">{% for k,v in counts.items() %}
+<div><div class="mut">{{k}}</div><div class="pill">{{v}}</div></div>{% endfor %}</div></div>
+<div class="card"><div class="grid">{% for k,v in mbx.items() %}
+<div><div class="mut">{{k}}</div><div class="pill">{{v}}</div></div>{% endfor %}</div></div>
+{% endblock %}

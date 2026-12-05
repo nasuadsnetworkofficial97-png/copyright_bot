@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h2>mailboxes</h2>
+<table><tr><th>address</th><th>status</th><th>mails</th><th>created</th><th>expires</th></tr>
+{% for m,n in rows %}<tr><td><a href="/mailboxes/{{m.id}}">{{ m.address }}</a></td>
+<td class="pill">{{ m.status }}</td><td>{{ n }}</td>
+<td class="mut">{{ m.created_at }}</td><td class="mut">{{ m.expires_at }}</td></tr>
+{% endfor %}</table>{% endblock %}

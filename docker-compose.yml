@@ -1,0 +1,27 @@
+services:
+  redis: { image: redis:7-alpine }
+  api:
+    build: .
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    ports: ["8000:8000"]
+  bot:
+    build: .
+    command: python -m app.bot
+    env_file: .env
+  submitter:
+    build: .
+    command: xvfb-run -a celery -A app.orch worker -Q submit -c 2
+    env_file: .env
+  mailer:
+    build: .
+    command: celery -A app.orch worker -Q mail -c 4
+    env_file: .env
+  house:
+    build: .
+    command: celery -A app.orch worker -Q house -c 1
+    env_file: .env
+  beat:
+    build: .
+    command: celery -A app.orch beat
+    env_file: .env

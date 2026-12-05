@@ -1,0 +1,16 @@
+# Environment and secrets
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime and operating-system files
+.pytest_cache/
+coverage/
+.DS_Store
+Thumbs.db

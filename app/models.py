@@ -20,6 +20,16 @@ class Proxy(Base):
     country: Mapped[str] = mapped_column(String(2))
     state: Mapped[str] = mapped_column(Text, default="ready")
     fails: Mapped[int] = mapped_column(Integer, default=0)
+    last_used: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+class CaptchaAttempt(Base):
+    __tablename__ = "captcha_attempts"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    job_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"))
+    provider: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str | None] = mapped_column(Text)
+    err: Mapped[str | None] = mapped_column(Text)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 class Job(Base):
     __tablename__ = "jobs"
@@ -44,6 +54,7 @@ class Job(Base):
     proxy_id: Mapped[int | None] = mapped_column(ForeignKey("proxies.id"))
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 class Target(Base):
     __tablename__ = "targets"
@@ -95,6 +106,8 @@ class Submission(Base):
     http_status: Mapped[int | None] = mapped_column(Integer)
     result: Mapped[str | None] = mapped_column(Text)
     screenshot_key: Mapped[str | None] = mapped_column(Text)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 class AuditLog(Base):
     __tablename__ = "audit_log"
